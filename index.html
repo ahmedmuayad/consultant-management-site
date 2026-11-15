@@ -581,12 +581,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
     <div class="dl">
       <div>
         <b><span data-l="ar">ملف الشركة (بروفايل)</span><span data-l="ku">پرۆفایلی کۆمپانیا</span><span data-l="en">Company profile</span></b>
-        <span><span data-l="ar">من نحن، المؤسس، سجل المشاريع، الخدمات والتغطية · PDF · 6 صفحات</span><span data-l="ku">ئێمە کێین، دامەزرێنەر، پڕۆژەکان، خزمەتگوزاری و ناوچەکان · PDF · 6 لاپەڕە · بە عەرەبی و ئینگلیزی</span><span data-l="en">About us, founder, project record, services and coverage · PDF · 6 pages · Arabic &amp; English</span></span>
+        <span><span data-l="ar">من نحن، المؤسس، المشاريع، صور المواقع، الخدمات والتواصل · PDF · 8 صفحات · عربي وإنكليزي</span><span data-l="ku">ئێمە کێین، دامەزرێنەر، پڕۆژەکان، وێنەی کارگەکان، خزمەتگوزاری و پەیوەندی · PDF · 8 لاپەڕە · عەرەبی و ئینگلیزی</span><span data-l="en">About us, founder, projects, site photos, services and contact · PDF · 8 pages · Arabic &amp; English</span></span>
       </div>
-      <a class="btn yellow" id="prof-dl" href="Consultant-Management-Company-Profile.pdf" download target="_blank" rel="noopener">
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn yellow" id="prof-dl" href="Consultant-Management-Company-Profile-AR.pdf" download target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-        <span><span data-l="ar">تحميل البروفايل</span><span data-l="ku">داگرتنی پرۆفایل</span><span data-l="en">Download profile</span></span>
+        <span>عربي</span>
       </a>
+      <a class="btn yellow" id="prof-dl-en" href="Consultant-Management-Company-Profile-EN.pdf" download target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span>English</span>
+      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1208,7 +1214,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
   /* catalog: a normal link on the hosted site; inside the Claude viewer it goes through the downloads capability */
   var saver=null;
   if(window.claude&&claude.use){claude.use('downloads').then(function(d){saver=d},function(){})}
-  ['cat-dl','prof-dl'].forEach(function(id){$(id).addEventListener('click',function(e){
+  ['cat-dl','prof-dl','prof-dl-en'].forEach(function(id){$(id).addEventListener('click',function(e){
     if(!saver)return;
     e.preventDefault();
     var f=this.getAttribute('href');
