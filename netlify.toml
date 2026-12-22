@@ -7,10 +7,5 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-# The site moved to GitHub Pages (free, no credit limits) at www.consultantmanagement-iq.com. Netlify only forwards visitors there,
-# so old links, QR codes and PDFs keep working.
-[[redirects]]
-  from = "/*"
-  to = "https://www.consultantmanagement-iq.com/:splat"
-  status = 301
-  force = true
+# Main host: GitHub Pages. No redirect here on purpose, so the netlify.app address
+# keeps opening even when the custom domain is down.
